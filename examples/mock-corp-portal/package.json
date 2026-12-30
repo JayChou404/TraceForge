@@ -1,0 +1,13 @@
+{
+  "name": "@traceforge/mock-corp-portal",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "NovaDesk: realistic mock enterprise web portal with Cookie+CSRF, short-TTL JWT+refresh, HMAC request signing, telemetry noise, and read/write/destructive APIs.",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  }
+}

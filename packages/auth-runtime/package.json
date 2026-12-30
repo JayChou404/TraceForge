@@ -1,0 +1,23 @@
+{
+  "name": "@traceforge/auth-runtime",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Multi-scope pluggable authentication runtime (Cookie+CSRF, Bearer JWT single-flight refresh, OAuth2, MFA browser session keepalive, Custom JS Signer Hooks) + intranet proxy/CA/mTLS transport.",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@traceforge/core": "workspace:*",
+    "@traceforge/storage": "workspace:*",
+    "undici": "^7.10.0"
+  }
+}

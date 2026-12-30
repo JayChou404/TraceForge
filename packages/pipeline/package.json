@@ -1,0 +1,27 @@
+{
+  "name": "@traceforge/pipeline",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Persistent resumable pipeline state machine, dual-layer Connector code scaffolder, and upstream API drift detector.",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@traceforge/analyzer": "workspace:*",
+    "@traceforge/capture": "workspace:*",
+    "@traceforge/connector-sdk": "workspace:*",
+    "@traceforge/core": "workspace:*",
+    "@traceforge/redactor": "workspace:*",
+    "@traceforge/storage": "workspace:*",
+    "@traceforge/verifier": "workspace:*"
+  }
+}

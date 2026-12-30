@@ -1,0 +1,35 @@
+{
+  "name": "@traceforge/cli",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Machine-first & human-friendly CLI for TraceForge with deterministic JSON envelopes and self-healing recovery hints.",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "traceforge": "./dist/bin.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@traceforge/analyzer": "workspace:*",
+    "@traceforge/auth-runtime": "workspace:*",
+    "@traceforge/capture": "workspace:*",
+    "@traceforge/connector-sdk": "workspace:*",
+    "@traceforge/core": "workspace:*",
+    "@traceforge/exporters": "workspace:*",
+    "@traceforge/gateway": "workspace:*",
+    "@traceforge/pipeline": "workspace:*",
+    "@traceforge/redactor": "workspace:*",
+    "@traceforge/storage": "workspace:*",
+    "@traceforge/verifier": "workspace:*",
+    "commander": "^14.0.0"
+  }
+}

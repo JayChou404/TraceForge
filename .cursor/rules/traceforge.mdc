@@ -1,0 +1,13 @@
+---
+description: TraceForge Agent-Native Engineering Rules & Invariants
+globs:
+  - "**/*"
+alwaysApply: true
+---
+
+Follow `AGENTS.md` as the authoritative constitution for TraceForge:
+1. Never read `.traceforge/raw/` directly into prompts or commit raw traces/secrets; always use `traceforge redact <appId> --json` first.
+2. Respect the strict package DAG (`@traceforge/core` has zero I/O; `connectors/*` only import `@traceforge/core`, `@traceforge/connector-sdk`, `@traceforge/auth-runtime`, `zod`).
+3. Every Agent Tool must declare `riskLevel: 'read' | 'write' | 'destructive'`, `description` (>=12 chars), `responseBudget`, and `supportsDryRun` for mutations.
+4. Load the appropriate playbook under `.agents/skills/` before forging a new app, debugging drift, evolving the framework, or deploying.
+5. Always run `pnpm typecheck && pnpm test:arch && pnpm test` before claiming completion.

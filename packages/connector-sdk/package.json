@@ -1,0 +1,24 @@
+{
+  "name": "@traceforge/connector-sdk",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Dual-layer Connector SDK (Layer 1 Atomic Operations + Layer 2 Semantic Agent Tools), Context-Budget Response Shaper, and DesktopDriver extension contract.",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@traceforge/auth-runtime": "workspace:*",
+    "@traceforge/core": "workspace:*",
+    "@traceforge/storage": "workspace:*",
+    "zod": "^4.0.0"
+  }
+}

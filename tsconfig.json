@@ -1,0 +1,18 @@
+{
+  "files": [],
+  "references": [
+    { "path": "./packages/core" },
+    { "path": "./packages/storage" },
+    { "path": "./packages/redactor" },
+    { "path": "./packages/capture" },
+    { "path": "./packages/analyzer" },
+    { "path": "./packages/auth-runtime" },
+    { "path": "./packages/connector-sdk" },
+    { "path": "./packages/exporters" },
+    { "path": "./packages/verifier" },
+    { "path": "./packages/pipeline" },
+    { "path": "./packages/gateway" },
+    { "path": "./packages/cli" },
+    { "path": "./examples/mock-corp-portal" }
+  ]
+}

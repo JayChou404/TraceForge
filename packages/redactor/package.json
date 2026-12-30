@@ -1,0 +1,21 @@
+{
+  "name": "@traceforge/redactor",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Mandatory redact-first security engine: strips cookies, JWTs, CSRF tokens, signatures, secrets, and PII while building Auth Flow Topology.",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@traceforge/core": "workspace:*"
+  }
+}

@@ -1,0 +1,31 @@
+# Standalone single-connector container build (for apps requiring isolated deployment)
+FROM node:22-slim AS builder
+ARG CONNECTOR_ID
+WORKDIR /app
+
+RUN corepack enable && corepack prepare pnpm@latest --activate
+RUN apt-get update && apt-get install -y --no-install-recommends python3 make g++ && rm -rf /var/lib/apt/lists/*
+
+COPY package.json pnpm-workspace.yaml tsconfig.base.json tsconfig.json ./
+COPY packages ./packages
+COPY connectors/${CONNECTOR_ID} ./connectors/${CONNECTOR_ID}
+
+RUN pnpm install --no-frozen-lockfile
+RUN pnpm build:core && pnpm --filter @traceforge/connector-${CONNECTOR_ID} build
+
+FROM node:22-slim AS runtime
+ARG CONNECTOR_ID
+WORKDIR /app
+
+ENV NODE_ENV=production
+ENV TRACEFORGE_HOST=0.0.0.0
+ENV TRACEFORGE_PORT=4780
+ENV CONNECTOR_ID=${CONNECTOR_ID}
+
+COPY --from=builder /app/package.json /app/pnpm-workspace.yaml ./
+COPY --from=builder /app/node_modules ./node_modules
+COPY --from=builder /app/packages ./packages
+COPY --from=builder /app/connectors/${CONNECTOR_ID} ./connectors/${CONNECTOR_ID}
+
+EXPOSE 4780
+CMD ["node", "packages/cli/dist/bin.js", "serve", "--host", "0.0.0.0", "--port", "4780"]

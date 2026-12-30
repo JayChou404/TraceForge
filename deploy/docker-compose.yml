@@ -1,0 +1,39 @@
+services:
+  traceforge-gateway:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile.gateway
+    container_name: traceforge-gateway
+    restart: unless-stopped
+    ports:
+      - "${TRACEFORGE_PORT:-4780}:4780"
+    environment:
+      TRACEFORGE_HOST: "0.0.0.0"
+      TRACEFORGE_PORT: "4780"
+      TRACEFORGE_MASTER_KEY: "${TRACEFORGE_MASTER_KEY:-}"
+      TRACEFORGE_ADMIN_TOKEN: "${TRACEFORGE_ADMIN_TOKEN:-}"
+      TRACEFORGE_APPROVAL_WEBHOOK_URL: "${TRACEFORGE_APPROVAL_WEBHOOK_URL:-}"
+      TRACEFORGE_HTTP_PROXY: "${TRACEFORGE_HTTP_PROXY:-}"
+      TRACEFORGE_NO_PROXY: "${TRACEFORGE_NO_PROXY:-localhost,127.0.0.1}"
+      TRACEFORGE_LLM_PROVIDER: "${TRACEFORGE_LLM_PROVIDER:-}"
+      TRACEFORGE_LLM_BASE_URL: "${TRACEFORGE_LLM_BASE_URL:-}"
+      TRACEFORGE_LLM_API_KEY: "${TRACEFORGE_LLM_API_KEY:-}"
+      TRACEFORGE_LLM_MODEL: "${TRACEFORGE_LLM_MODEL:-}"
+    volumes:
+      - traceforge_data:/data
+      - ../connectors:/app/connectors:ro
+
+  # Optional enterprise Postgres profile: `docker compose --profile enterprise up`
+  postgres:
+    image: postgres:16-alpine
+    profiles: ["enterprise"]
+    environment:
+      POSTGRES_DB: traceforge
+      POSTGRES_USER: traceforge
+      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:-changeme}"
+    volumes:
+      - traceforge_pg:/var/lib/postgresql/data
+
+volumes:
+  traceforge_data:
+  traceforge_pg:

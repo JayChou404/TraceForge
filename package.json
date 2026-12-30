@@ -1,0 +1,31 @@
+{
+  "name": "traceforge",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Agent-Native Engineering Framework to forge enterprise web app traces into verified MCP, OpenAPI/REST, and CLI/SDK interfaces.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.0.0",
+    "pnpm": ">=10.0.0"
+  },
+  "scripts": {
+    "build": "tsc -b && pnpm --filter @traceforge/console build",
+    "build:core": "tsc -b",
+    "build:console": "pnpm --filter @traceforge/console build",
+    "clean": "tsc -b --clean && node -e \"const fs=require('node:fs');for(const p of ['packages','examples','connectors']){if(fs.existsSync(p))for(const d of fs.readdirSync(p))fs.rmSync(p+'/'+d+'/dist',{recursive:true,force:true})}\"",
+    "typecheck": "tsc -b --noEmit && pnpm --filter @traceforge/console typecheck",
+    "test": "vitest run --exclude 'tests/e2e/**' --exclude 'tests/architecture/**'",
+    "test:arch": "vitest run tests/architecture",
+    "test:e2e": "vitest run tests/e2e",
+    "test:all": "vitest run",
+    "traceforge": "node packages/cli/dist/bin.js",
+    "dev:mock-portal": "node examples/mock-corp-portal/dist/cli.js"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/sdk": "^1.20.0",
+    "@types/node": "^22.15.0",
+    "tsx": "^4.21.0",
+    "typescript": "^5.8.3",
+    "vitest": "^4.0.0"
+  }
+}

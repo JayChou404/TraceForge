@@ -1,0 +1,22 @@
+{
+  "name": "@traceforge/capture",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Multi-source trace ingestion: Playwright/CDP browser capture, Electron/WebView2 CDP attach, desktop proxy capture, HAR 1.2, cURL, and OpenAPI.",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@traceforge/core": "workspace:*",
+    "playwright-core": "^1.52.0"
+  }
+}

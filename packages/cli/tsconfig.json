@@ -1,0 +1,22 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "rootDir": "./src",
+    "outDir": "./dist"
+  },
+  "references": [
+    { "path": "../core" },
+    { "path": "../storage" },
+    { "path": "../capture" },
+    { "path": "../redactor" },
+    { "path": "../analyzer" },
+    { "path": "../auth-runtime" },
+    { "path": "../connector-sdk" },
+    { "path": "../exporters" },
+    { "path": "../verifier" },
+    { "path": "../pipeline" },
+    { "path": "../gateway" }
+  ],
+  "include": ["src/**/*.ts"],
+  "exclude": ["src/**/*.test.ts"]
+}

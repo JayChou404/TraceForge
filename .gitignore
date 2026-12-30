@@ -1,0 +1,33 @@
+# TraceForge runtime secrets & raw captures (NEVER commit)
+.traceforge/raw/
+.traceforge/vault/
+.traceforge/sessions/
+.traceforge/data/
+.traceforge/pipelines/
+*.raw.json
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.key
+*.pem
+*.p12
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Dependencies & Build outputs
+node_modules/
+dist/
+build/
+coverage/
+*.tsbuildinfo
+
+# Generated connectors scratch / local outputs
+connectors/*/fixtures/*.raw.json
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.log

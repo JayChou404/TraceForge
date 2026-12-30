@@ -1,0 +1,28 @@
+{
+  "name": "@traceforge/gateway",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Unified Multi-App TraceForge Gateway: dynamic connector registry, MCP Streamable HTTP, OpenAPI/REST, policy & approval engine, audit trail, and Admin Console hosting.",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@hono/node-server": "^1.19.0",
+    "@traceforge/auth-runtime": "workspace:*",
+    "@traceforge/connector-sdk": "workspace:*",
+    "@traceforge/core": "workspace:*",
+    "@traceforge/exporters": "workspace:*",
+    "@traceforge/redactor": "workspace:*",
+    "@traceforge/storage": "workspace:*",
+    "hono": "^4.11.4"
+  }
+}

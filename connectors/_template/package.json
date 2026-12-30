@@ -1,0 +1,19 @@
+{
+  "name": "@traceforge/connector-template",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Golden reference template for authoring TraceForge dual-layer Connectors.",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@traceforge/auth-runtime": "workspace:*",
+    "@traceforge/connector-sdk": "workspace:*",
+    "@traceforge/core": "workspace:*",
+    "zod": "^4.0.0"
+  }
+}

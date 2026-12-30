@@ -1,0 +1,25 @@
+{
+  "name": "@traceforge/verifier",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "4-tier anti-corruption verification pyramid (L0 Static, L1 Replay & Fault Injection, L2 Live Read-Only Smoke, L3 Controlled Write Dry-Run/Canary).",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@traceforge/auth-runtime": "workspace:*",
+    "@traceforge/connector-sdk": "workspace:*",
+    "@traceforge/core": "workspace:*",
+    "@traceforge/redactor": "workspace:*",
+    "@traceforge/storage": "workspace:*"
+  }
+}
